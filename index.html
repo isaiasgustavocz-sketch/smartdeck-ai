@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartDeck AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    input {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      border-radius: 8px;
+      border: none;
+      background: #00c3ff;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #resultado {
+      margin-top: 40px;
+      text-align: left;
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>SmartDeck AI 🚀</h1>
+  <p>Gere slides automaticamente</p>
+
+  <input type="text" id="tema" placeholder="Digite o tema da apresentação">
+  <br>
+  <button onclick="gerarSlides()">Gerar Slides</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function gerarSlides() {
+      const tema = document.getElementById("tema").value;
+
+      if (tema === "") {
+        alert("Digite um tema primeiro!");
+        return;
+      }
+
+      const estrutura = `
+        <h2>${tema}</h2>
+        <h3>Slide 1 - Introdução</h3>
+        <p>• O que é ${tema}?</p>
+        <p>• Importância do tema</p>
+
+        <h3>Slide 2 - Desenvolvimento</h3>
+        <p>• Principais conceitos</p>
+        <p>• Exemplos práticos</p>
+
+        <h3>Slide 3 - Aplicações</h3>
+        <p>• Onde é utilizado</p>
+        <p>• Impacto na sociedade</p>
+
+        <h3>Slide 4 - Conclusão</h3>
+        <p>• Resumo geral</p>
+        <p>• Reflexão final</p>
+      `;
+
+      document.getElementById("resultado").innerHTML = estrutura;
+    }
+  </script>
+
+</body>
+</html>
